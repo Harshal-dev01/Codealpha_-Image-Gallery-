@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Image Gallery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header>
+      <h1>Photo Gallery</h1>
+      <p>Explore the curated collection of landscapes, city scenes, portraits, and abstract art with smooth transitions, responsive layout, and a lightbox preview.</p>
+    </header>
+
+    <div class="filters" aria-label="Image category filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="landscape">Landscape</button>
+      <button class="filter-btn" data-filter="city">City</button>
+      <button class="filter-btn" data-filter="portrait">Portrait</button>
+      <button class="filter-btn" data-filter="abstract">Abstract</button>
+    </div>
+
+    <div class="gallery-status" id="galleryStatus" aria-live="polite">
+      Showing 6 images in "All"
+    </div>
+
+    <div class="gallery-grid" id="gallery">
+      <article class="gallery-item" data-category="landscape" data-title="Mountain Lake" data-description="Golden hour reflection at a mountain lake.">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" alt="Mountain lake reflection" loading="lazy" />
+        <div class="gallery-info">
+          <p class="gallery-title">Mountain Lake</p>
+          <span>Landscape</span>
+        </div>
+      </article>
+
+      <article class="gallery-item" data-category="city" data-title="Night Skyline" data-description="City skyline illuminated after dark.">
+        <img src="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&fit=crop&w=900&q=80" alt="City skyline at night" loading="lazy" />
+        <div class="gallery-info">
+          <p class="gallery-title">Night Skyline</p>
+          <span>City</span>
+        </div>
+      </article>
+
+      <article class="gallery-item" data-category="portrait" data-title="Warm Portrait" data-description="Soft portrait with natural lighting.">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Portrait of a person" loading="lazy" />
+        <div class="gallery-info">
+          <p class="gallery-title">Warm Portrait</p>
+          <span>Portrait</span>
+        </div>
+      </article>
+
+      <article class="gallery-item" data-category="abstract" data-title="Minimal Geometry" data-description="Abstract shapes and gradients in motion.">
+        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80" alt="Abstract geometry art" loading="lazy" />
+        <div class="gallery-info">
+          <p class="gallery-title">Minimal Geometry</p>
+          <span>Abstract</span>
+        </div>
+      </article>
+
+      <article class="gallery-item" data-category="landscape" data-title="Desert Horizon" data-description="Sand dunes under warm sunlight.">
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80" alt="Desert horizon and dunes" loading="lazy" />
+        <div class="gallery-info">
+          <p class="gallery-title">Desert Horizon</p>
+          <span>Landscape</span>
+        </div>
+      </article>
+
+      <article class="gallery-item" data-category="city" data-title="Urban Bridge" data-description="Colorful bridge crossing through the city.">
+        <img src="https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=900&q=80" alt="Urban bridge scene" loading="lazy" />
+        <div class="gallery-info">
+          <p class="gallery-title">Urban Bridge</p>
+          <span>City</span>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <div class="lightbox-content">
+      <button class="close-btn" id="closeLightbox" aria-label="Close preview">×</button>
+      <img class="lightbox-image" id="lightboxImage" src="" alt="Preview image" />
+      <div class="lightbox-meta">
+        <div>
+          <h2 id="lightboxTitle"></h2>
+          <span id="lightboxDescription"></span>
+        </div>
+        <div class="lightbox-actions">
+          <button class="action-btn" id="prevBtn">Previous</button>
+          <button class="action-btn" id="nextBtn">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
